@@ -1,6 +1,6 @@
 # error-diagnosis
 
-一个用于**系统化排查报错**并**自动积累个人踩坑库**的 Claude Skill。
+一个用于**系统化排查报错**并**自动积累个人踩坑库**的 Agent Skill，**Claude Code 和 Codex 都能用**。
 
 ## 解决什么问题
 
@@ -13,11 +13,35 @@
 
 第二点才是核心。少了它,这个 skill 就退化成了普通的"贴报错问 AI"。
 
+## 为什么两边都能用
+
+Claude Code 和 Codex 的 Skill 用的是同一套约定:一个目录里放 `SKILL.md`,frontmatter 写 `name` 和 `description`,正文是纯 markdown 指令。两边都会读 `description` 来**自动判断何时触发**,不需要每次点名调用。所以同一份 `SKILL.md` 可以直接装到任意一边。
+
 ## 安装
 
-下载 `SKILL.md`,放进 Claude 的技能目录即可。
+本仓库根目录就是一个技能目录(`SKILL.md` 在根下),所以把整个仓库 clone 进对应工具的技能目录、并命名为 `error-diagnosis` 即可。
 
-也可以在对话中直接上传 `SKILL.md`,Claude 会提供保存为技能的选项。
+### Claude Code
+
+全局(所有项目可用):
+
+```bash
+git clone https://github.com/renyuanhui1/error-diagnosis-skill.git ~/.claude/skills/error-diagnosis
+```
+
+或只在某个项目里用,clone 到项目根的 `.claude/skills/error-diagnosis`。
+
+### Codex
+
+全局(所有仓库可用):
+
+```bash
+git clone https://github.com/renyuanhui1/error-diagnosis-skill.git ~/.agents/skills/error-diagnosis
+```
+
+或只在某个项目里用,clone 到项目根的 `.agents/skills/error-diagnosis`。装好后重启 Codex 会话让它加载;可以用 `/skills` 查看,或用 `$error-diagnosis` 显式调用。
+
+> 只想要单个文件的话,下载 `SKILL.md` 放进上述任一目录(文件夹名保持 `error-diagnosis`)也可以。
 
 ## 怎么用
 
